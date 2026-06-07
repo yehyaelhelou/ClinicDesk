@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# تجاهل الملفات والمجلدات الحقيقية (مثل ملفات CSS/JS)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# توجيه كل شيء إلى index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
